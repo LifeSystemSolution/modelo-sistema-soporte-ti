@@ -20,7 +20,7 @@
       puntaje: tri.puntaje, prioridad: tri.prioridad, nivel: tri.nivel, factores: tri.factores, seguridad: tri.seguridad, kbIntentado: o.kbId || null,
       tecnicoId, venceRespuesta: sla.respuesta, venceResolucion: sla.resolucion, primeraRespuesta: null, resuelto: null, cerrado: null,
       estado: 'asignado', satisfaccion: null, notas: [], intentos: o.intentos || [],
-      eventos: [{ t: ahora, txt: o.canal === 'asistente' ? 'Creado por el asistente (no se resolvió con los pasos)' : 'Creado por ' + (o.canal || 'portal') }, { t: ahora, txt: 'Asignado automáticamente a ' + (tec ? tec.nombre : '—') + ' (N' + tri.nivel + ')' }]
+      eventos: [{ t: ahora, txt: o.canal === 'asistente' ? 'Creado por el asistente (no se resolvió con los pasos)' : 'Creado por ' + (o.canal === 'web' ? 'el formulario de la web' : (o.canal || 'portal')) }, { t: ahora, txt: 'Asignado automáticamente a ' + (tec ? tec.nombre : '—') + ' (N' + tri.nivel + ')' }]
     };
     db.tickets.push(t);
     S().save();
@@ -214,7 +214,7 @@
       '<div class="dato"><span>Anexo</span><b class="num">' + U.esc(e ? e.anexo : '—') + '</b></div>' +
       '<div class="dato"><span>Equipo</span><b class="num">' + U.esc(eq ? eq.id : '—') + '</b></div>' +
       '<div class="dato"><span>Técnico</span><b>' + U.esc(tec ? tec.nombre : 'Sin asignar') + '</b></div>' +
-      '<div class="dato"><span>Llegó por</span><b>' + U.esc(t.canal) + '</b></div></div></div>' +
+      '<div class="dato"><span>Llegó por</span><b>' + U.esc(t.canal === 'web' ? 'Web' : t.canal) + '</b></div></div></div>' +
       (kb ? '<div class="bloque"><h3>Lo que ya intentó con el asistente</h3><div class="nota"><b>' + U.esc(kb.titulo) + '</b>' + (t.intentos && t.intentos.length ? '<ol class="pasos" style="margin-top:8px;font-size:14px">' + t.intentos.map(p => '<li>' + U.esc(p) + '</li>').join('') + '</ol>' : '<p style="margin-top:4px;color:var(--ink-3)">Siguió los ' + U.plural(kb.pasos.length, 'paso') + ' del artículo ' + kb.id + ' y no se resolvió.</p>') + '</div></div>' : '') +
       '<div class="bloque"><h3>Notas</h3><div style="display:grid;gap:8px">' + (notas.length ? notas.map(n => '<div class="nota' + (n.interna ? ' interna' : '') + '"><header><b>' + U.esc(n.autor) + (n.interna ? ' · nota interna' : '') + '</b><time>' + U.cuando(n.t) + '</time></header>' + U.esc(n.txt) + '</div>').join('') : '<p class="muted">Todavía no hay notas.</p>') + '</div>' +
       (abierto(t) ? '<form id="f-nota" style="display:grid;gap:8px;margin-top:10px"><label class="sr-only" for="nota-txt">Escribir nota</label><textarea id="nota-txt" rows="2" placeholder="' + (esTec ? 'Escribe qué hiciste o qué falta' : 'Agrega información para el técnico') + '"></textarea><div class="fila">' + (esTec ? '<label class="fila" style="gap:6px;font-size:14px"><input type="checkbox" id="nota-int"> Solo para TI</label>' : '') + '<button class="btn btn-line btn-sm" style="margin-left:auto">Agregar nota</button></div></form>' : '') + '</div>' +

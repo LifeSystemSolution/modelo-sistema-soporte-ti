@@ -2,6 +2,7 @@
 <html lang="es-PE" data-theme="light">
 <head>
   <meta charset="utf-8">
+  <!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-7KMKZ8F317"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-7KMKZ8F317");</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>LifeDesk · Mesa de ayuda TI con asistente virtual | LifeSystem Solutions</title>
   <meta name="description" content="Mesa de ayuda de TI para empresas peruanas: un asistente resuelve lo básico y califica la urgencia de cada ticket de 0 a 100. Demo en vivo.">
@@ -10,9 +11,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/base.css?v=8">
-  <link rel="stylesheet" href="css/app.css?v=8">
-  <link rel="stylesheet" href="css/landing.css?v=8">
+  <link rel="stylesheet" href="css/base.css?v=9">
+  <link rel="stylesheet" href="css/app.css?v=9">
+  <link rel="stylesheet" href="css/landing.css?v=9">
 </head>
 <body class="landing">
   <header class="l-nav">
@@ -20,9 +21,10 @@
       <a class="marca" href="#" id="l-logo" aria-label="LifeDesk, inicio"></a>
       <nav class="l-links" aria-label="Secciones">
         <a href="#como">Cómo funciona</a>
-        <a href="#modulos">Módulos</a>
+        <a href="#planes">Planes</a>
         <a href="#ahorro">Ahorro</a>
         <a href="#ia">IA real</a>
+        <a href="web.html">Web de ejemplo</a>
       </nav>
       <a class="btn btn-primary btn-sm" href="#demo">Probar demo</a>
     </div>
@@ -120,10 +122,12 @@
     </section>
 
     <!-- Módulos -->
-    <section class="l-sec" id="modulos">
+    <section class="l-sec l-gris" id="planes">
       <div class="l-wrap">
-        <h2 class="l-h2">Todo lo que trae</h2>
-        <div class="l-mods" id="l-mods"></div>
+        <h2 class="l-h2">Tres planes, o arma el tuyo</h2>
+        <p class="l-sub">Cada plan se puede probar completo ahora mismo. La cotización depende de cuántas personas y sedes tenga tu empresa, por eso la conversamos por WhatsApp.</p>
+        <div class="l-planes" id="planes-lista"></div>
+        <div class="l-arma" id="arma"></div>
       </div>
     </section>
 
@@ -178,8 +182,9 @@
     <section class="l-sec l-gris" id="demo">
       <div class="l-wrap">
         <h2 class="l-h2 l-h2-c">Pruébalo ahora</h2>
-        <p class="l-sub l-c">Entra con el rol que quieras. Hoy empieza en cero: lo que hagas aparece en vivo en los demás roles del mismo navegador.</p>
-        <div class="l-roles">
+        <p class="l-sub l-c">Elige el plan y entra con el rol que quieras. Lo que hagas aparece en vivo en los demás roles del mismo navegador.</p>
+        <div class="l-c"><div class="l-plan-sel" role="group" aria-label="Plan para probar" id="plan-sel"></div></div>
+        <div class="l-roles" id="roles">
           <a class="rol" href="app.html?demo=empleado"><span id="ill-emp"></span><span><b>Empleado</b><span>Pide ayuda al asistente y sigue su ticket.</span></span></a>
           <a class="rol" href="app.html?demo=tecnico"><span id="ill-tec"></span><span><b>Técnico</b><span>Atiende su cola ordenada por urgencia.</span></span></a>
           <a class="rol" href="app.html?demo=jefe"><span id="ill-jef"></span><span><b>Jefa de TI</b><span>Tablero, reportes, reglas y plazos.</span></span></a>
@@ -210,15 +215,16 @@
   <footer class="l-foot">
     <div class="l-wrap fila entre">
       <span>LifeDesk es un producto de <b>LifeSystem Solutions</b> · Lima, Perú</span>
-      <span>Demo con datos ficticios</span>
+      <span>Demo con datos ficticios · <a href="web.html">web de ejemplo</a></span>
     </div>
   </footer>
 
-  <script src="js/icons.js?v=8"></script>
-  <script src="js/store.js?v=8"></script>
-  <script src="js/triaje.js?v=8"></script>
-  <script src="js/seed.js?v=8"></script>
-  <script src="js/ui.js?v=8"></script>
-  <script src="js/landing.js?v=8"></script>
+  <script src="js/icons.js?v=9"></script>
+  <script src="js/planes.js?v=9"></script>
+  <script src="js/store.js?v=9"></script>
+  <script src="js/triaje.js?v=9"></script>
+  <script src="js/seed.js?v=9"></script>
+  <script src="js/ui.js?v=9"></script>
+  <script src="js/landing.js?v=9"></script>
 </body>
 </html>

@@ -12,9 +12,6 @@
   const fin = document.getElementById('wa-fin');
   fin.href = wa('Hola, quiero LifeDesk para mi empresa. ¿Podemos agendar una llamada?');
   fin.innerHTML = LD.icon('whatsapp') + 'Escribir al +51 957 111 471';
-  document.getElementById('ill-emp').innerHTML = LD.illus('cuenta', 56);
-  document.getElementById('ill-tec').innerHTML = LD.illus('equipo', 56);
-  document.getElementById('ill-jef').innerHTML = LD.illus('servidor', 56);
 
   /* ---- Cálculo de urgencia en vivo ---- */
   const CASOS = [
@@ -45,19 +42,46 @@
   pintarTriaje();
 
   /* ---- Módulos ---- */
-  const MODS = [
-    ['reuniones', 'Asistente virtual', 'Resuelve problemas básicos con pasos guiados y crea el ticket si no funciona.'],
-    ['servidor', 'Urgencia de 0 a 100', 'Impacto, bloqueo, área, palabras de riesgo y contexto. Siempre dice por qué.'],
-    ['software', 'Tickets con plazos', 'Prioridad P1 a P4, tiempos de respuesta y solución, escalamiento N1, N2 y N3.'],
-    ['equipo', 'Inventario de equipos', 'Código patrimonial escaneable, salud del disco y temperatura, fallas y garantía.'],
-    ['hardware', 'Mantenimientos', 'Calendario de preventivos por área y alertas de equipos vencidos.'],
-    ['accesos', 'Guías de ayuda', 'Las instrucciones que usa el asistente, con su porcentaje de éxito.'],
-    ['red', 'Reportes', 'Tiempos, cumplimiento, problemas repetidos, carga por técnico y ahorro en soles.'],
-    ['impresora', 'Acta de atención', 'Constancia imprimible con lo que se hizo, para firmar con el usuario.'],
-    ['cuenta', 'Personas y áreas', 'Empleados con DNI (RENIEC simulado), técnicos por nivel y criticidad de cada área.'],
-    ['seguridad', 'Incidentes de seguridad', 'Ante un posible virus o ransomware da instrucciones inmediatas y va directo a N3.']
+
+  /* ---- Planes y "arma tu plan" ---- */
+  const P = LD.planes, esc = U.esc, icon = LD.icon;
+  const orden = ['basico', 'control', 'completo'];
+  document.getElementById('planes-lista').innerHTML = orden.map((k, i) => {
+    const p = P.PLANES[k];
+    const nuevos = i === 0 ? p.mods : p.mods.filter(m => !P.PLANES[orden[i - 1]].mods.includes(m));
+    return '<article class="l-plan' + (k === 'control' ? ' l-plan-dest' : '') + '"><h3>' + esc(p.nombre) + '</h3><p class="l-plan-para">' + esc(p.para) + '</p>' +
+      '<ul>' + (i ? '<li class="mas">' + icon('check') + 'Todo lo del plan ' + esc(P.PLANES[orden[i - 1]].nombre) + '</li>' : '') + nuevos.map(m => '<li>' + icon('check') + '<span><b>' + esc(P.MODULOS[m].nombre) + '</b><small>' + esc(P.MODULOS[m].desc) + '</small></span></li>').join('') + '</ul>' +
+      '<div class="l-plan-acc"><a class="btn ' + (k === 'control' ? 'btn-primary' : 'btn-dark') + '" href="app.html?plan=' + k + '">Probar ' + esc(p.nombre) + '</a><a class="btn btn-ghost" target="_blank" rel="noopener" href="' + wa('Hola, quiero cotizar LifeDesk plan ' + p.nombre + ' para mi empresa.') + '">Cotizar</a></div></article>';
+  }).join('');
+  const arma = document.getElementById('arma');
+  const nFijos = Object.keys(P.MODULOS).filter(m => P.MODULOS[m].fijo).length;
+  arma.innerHTML = '<div class="l-arma-h"><h3>Arma tu plan</h3><p class="muted">Marca solo los módulos que necesitas. Los ' + nFijos + ' primeros vienen siempre.</p></div><div class="l-am-lista">' +
+    Object.keys(P.MODULOS).map(m => '<label class="l-am' + (P.MODULOS[m].fijo ? ' fijo' : '') + '"><input type="checkbox" value="' + m + '"' + (P.PLANES.basico.mods.includes(m) ? ' checked' : '') + (P.MODULOS[m].fijo ? ' disabled' : '') + '><span><b>' + esc(P.MODULOS[m].nombre) + '</b><small>' + esc(P.MODULOS[m].desc) + '</small></span></label>').join('') +
+    '</div><div class="l-arma-f"><span data-n class="num"></span><a class="btn btn-primary" data-probar>Probar mi plan</a><a class="btn btn-line" data-wa target="_blank" rel="noopener">' + icon('whatsapp') + 'Cotizar este plan</a></div>';
+  function armaAct() {
+    const mods = [...arma.querySelectorAll('input:checked')].map(i => i.value);
+    arma.querySelector('[data-n]').textContent = U.plural ? U.plural(mods.length, 'módulo') + ' elegidos' : mods.length + ' módulos elegidos';
+    arma.querySelector('[data-probar]').href = 'app.html?plan=custom&mods=' + mods.join(',');
+    arma.querySelector('[data-wa]').href = wa('Hola, quiero cotizar LifeDesk con estos módulos: ' + mods.map(m => P.MODULOS[m].nombre).join(', ') + '.');
+  }
+  arma.querySelectorAll('input').forEach(i => i.onchange = armaAct);
+  armaAct();
+
+  /* ---- Probar por rol y plan ---- */
+  const ROLES_L = [
+    ['empleado', 'Empleado', 'Pide ayuda al asistente y sigue su ticket.', 'cuenta', () => 'asistente'],
+    ['tecnico', 'Técnico', 'Atiende su cola ordenada por urgencia.', 'equipo', () => 'cola'],
+    ['jefe', 'Jefa de TI', 'Tablero, reportes, reglas y plazos.', 'servidor', k => (P.PLANES[k].mods.includes('tablero') ? 'tablero' : 'tickets')]
   ];
-  document.getElementById('l-mods').innerHTML = MODS.map(m => '<div class="l-mod">' + LD.illus(m[0], 48) + '<div><h3>' + m[1] + '</h3><p>' + m[2] + '</p></div></div>').join('');
+  let planSel = 'completo';
+  const selEl = document.getElementById('plan-sel'), rolesEl = document.getElementById('roles');
+  selEl.innerHTML = orden.map(k => '<button type="button" data-p="' + k + '">Plan ' + P.PLANES[k].nombre + '</button>').join('');
+  function pintarRoles() {
+    selEl.querySelectorAll('[data-p]').forEach(b => { b.classList.toggle('on', b.dataset.p === planSel); b.setAttribute('aria-pressed', b.dataset.p === planSel); });
+    rolesEl.innerHTML = ROLES_L.map(r => '<a class="rol" href="app.html?plan=' + planSel + '&demo=' + r[0] + '#/' + r[4](planSel) + '">' + LD.illus(r[3], 56) + '<span><b>' + r[1] + '</b><span>' + r[2] + '</span></span></a>').join('');
+  }
+  selEl.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { planSel = b.dataset.p; pintarRoles(); });
+  pintarRoles();
 
   /* ---- Calculadora de ahorro ---- */
   const fA = document.getElementById('f-ahorro'), fI = document.getElementById('f-ia');

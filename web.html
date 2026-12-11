@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-7KMKZ8F317"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-7KMKZ8F317");</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>LifeSystem TI · Soporte técnico para empresas en Lima</title>
+  <meta name="description" content="Soporte técnico para empresas en Lima y Callao: mesa de ayuda, soporte en sitio, mantenimiento preventivo, redes y seguridad. Cada problema se atiende según su urgencia y con plazo.">
+  <meta name="theme-color" content="#10201d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2310201d'/%3E%3Cpath d='M9 11h14M16 11v12' stroke='%2367e8c9' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f3ee; --surface: #ffffff; --ink: #10201d; --ink-2: #2f3d3a; --ink-3: #5b6764; --line: #dcdad1;
+      --brand: #0f766e; --brand-ink: #0b5a54; --acc: #67e8c9; --ill-fill: #e6f2ef;
+      --p1: #b42318; --p2: #c2410c; --p3: #a16207; --p4: #3f6212;
+      --f: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f); font-size: 16.5px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    img, svg { max-width: 100%; }
+    a { color: inherit; }
+    h1, h2, h3 { line-height: 1.15; margin: 0; letter-spacing: -.01em; }
+    p { margin: 0; }
+    [hidden] { display: none !important; }
+    .wrap { width: min(1160px, 100% - 40px); margin-inline: auto; }
+    :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+    .demo-bar { background: #0a1311; color: #cfe0db; font-size: 13.5px; }
+    .demo-bar .wrap { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding-block: 8px; }
+    .demo-bar p { color: #9fb3ad; }
+    .demo-bar nav { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+    .demo-bar a { text-decoration: none; padding: 6px 12px; border: 1px solid #2c3d39; border-radius: 999px; color: #e7f1ee; }
+    .demo-bar a.on { background: var(--acc); border-color: var(--acc); color: #0a1311; font-weight: 600; }
+
+    .head { position: sticky; top: 0; z-index: 20; background: rgba(244, 243, 238, .94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+    .head .wrap { display: flex; align-items: center; gap: 24px; min-height: 68px; }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 18px; }
+    .logo i { width: 32px; height: 32px; border-radius: 6px; background: var(--ink); display: grid; place-items: center; }
+    .logo small { display: block; font-weight: 500; font-size: 12px; color: var(--ink-3); letter-spacing: .02em; }
+    .head nav { margin-left: auto; display: flex; gap: 22px; }
+    .head nav a { text-decoration: none; color: var(--ink-2); font-size: 15px; }
+    .head nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 20px; border-radius: 6px; border: 1px solid var(--ink); background: var(--ink); color: #fff; font: inherit; font-weight: 600; font-size: 15.5px; text-decoration: none; cursor: pointer; transition: background .15s, transform .1s; }
+    .btn:hover { background: var(--ink-2); }
+    .btn:active { transform: translateY(1px); }
+    .btn-line { background: transparent; color: var(--ink); }
+    .btn-line:hover { background: var(--surface); }
+    .btn-sm { min-height: 40px; padding: 0 14px; font-size: 14.5px; }
+
+    .hero { padding: 72px 0 64px; }
+    .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 56px; align-items: start; }
+    .hero h1 { font-size: clamp(36px, 5vw, 58px); font-weight: 700; }
+    .hero .lead { font-size: 19px; color: var(--ink-2); margin: 22px 0 30px; max-width: 34em; }
+    .acts { display: flex; gap: 10px; flex-wrap: wrap; }
+    .plazos { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 24px; }
+    .plazos h2 { font-size: 20px; }
+    .plazos > p { color: var(--ink-3); font-size: 14.5px; margin-top: 6px; }
+    .plazos table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 14.5px; }
+    .plazos th { text-align: left; font-weight: 600; color: var(--ink-3); font-size: 13px; padding: 0 0 8px; }
+    .plazos td { padding: 11px 0; border-top: 1px solid var(--line); vertical-align: top; }
+    .plazos td:last-child, .plazos th:last-child, .plazos td:nth-child(2), .plazos th:nth-child(2) { text-align: right; white-space: nowrap; padding-left: 12px; }
+    .pr { font-family: var(--mono); font-weight: 500; display: inline-block; min-width: 2.4em; padding: 1px 6px; border-radius: 4px; color: #fff; font-size: 13px; text-align: center; margin-right: 8px; }
+    .pr-P1 { background: var(--p1); } .pr-P2 { background: var(--p2); } .pr-P3 { background: var(--p3); } .pr-P4 { background: var(--p4); }
+    .plazos small { display: block; color: var(--ink-3); font-size: 13px; }
+
+    .sec { padding: 72px 0; border-top: 1px solid var(--line); }
+    .sec h2 { font-size: clamp(28px, 3.4vw, 38px); font-weight: 700; max-width: 22em; }
+    .sec .sub { color: var(--ink-3); margin-top: 10px; max-width: 40em; }
+    .serv { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 36px; border-top: 1px solid var(--line); }
+    .serv article { padding: 26px 26px 26px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 48px 1fr; gap: 16px; color: var(--ink); }
+    .serv h3 { font-size: 18px; }
+    .serv p { color: var(--ink-3); font-size: 15px; margin-top: 4px; }
+    .pasos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 36px; counter-reset: p; padding: 0; list-style: none; }
+    .pasos li { counter-increment: p; }
+    .pasos li::before { content: counter(p, decimal-leading-zero); font-family: var(--mono); color: var(--brand); font-size: 14px; display: block; margin-bottom: 10px; }
+    .pasos h3 { font-size: 19px; }
+    .pasos p { color: var(--ink-3); margin-top: 6px; }
+
+    .rep { background: var(--ink); color: #e6efec; }
+    .rep .wrap { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 56px; }
+    .rep h2 { color: #fff; }
+    .rep .sub { color: #a9bbb6; }
+    .rep .pista { margin-top: 22px; font-size: 14.5px; color: #c9d8d4; padding: 14px 16px; border: 1px dashed #3a4f4a; border-radius: 8px; }
+    .rep .pista b { font-family: var(--mono); color: var(--acc); font-weight: 500; }
+    .form { background: var(--surface); color: var(--ink); border-radius: 10px; padding: 26px; display: grid; gap: 16px; }
+    .form label, .form fieldset { display: grid; gap: 6px; font-size: 14.5px; font-weight: 600; }
+    .form fieldset { border: 0; padding: 0; margin: 0; }
+    .form legend { padding: 0; margin-bottom: 6px; }
+    .form input, .form select, .form textarea { font: inherit; font-weight: 400; padding: 11px 12px; border: 1px solid #c9c7bd; border-radius: 6px; background: #fff; color: var(--ink); width: 100%; }
+    .form textarea { min-height: 88px; resize: vertical; }
+    .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .opc { display: flex; gap: 6px; flex-wrap: wrap; }
+    .opc label { display: inline-flex; flex-direction: row; align-items: center; gap: 8px; font-weight: 500; padding: 9px 12px; border: 1px solid #c9c7bd; border-radius: 6px; cursor: pointer; min-height: 42px; }
+    .opc label:has(input:checked) { border-color: var(--ink); background: #eef5f3; }
+    .opc input { width: auto; accent-color: var(--brand); margin: 0; }
+    .err { color: var(--p1); font-size: 14.5px; min-height: 0; }
+    .quien { font-size: 14px; color: var(--brand-ink); font-weight: 500; }
+    .res { background: var(--surface); color: var(--ink); border-radius: 10px; padding: 26px; display: grid; gap: 14px; }
+    .res h3 { font-size: 22px; }
+    .res .big { display: flex; align-items: baseline; gap: 12px; }
+    .res .big b { font-size: 48px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+    .res ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 14.5px; }
+    .res li { display: grid; grid-template-columns: 90px 1fr auto; gap: 10px; border-top: 1px solid var(--line); padding-top: 8px; }
+    .res li span:nth-child(2) { color: var(--ink-3); }
+    .res li b { font-variant-numeric: tabular-nums; }
+    .res .datos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; font-size: 14px; }
+    .res .datos span { display: block; color: var(--ink-3); font-size: 13px; }
+
+    .contacto .wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 30px; }
+    .contacto dt { color: var(--ink-3); font-size: 14px; }
+    .contacto dd { margin: 4px 0 0; font-size: 18px; font-weight: 600; }
+    .foot { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--ink-3); font-size: 14px; }
+    .foot .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .wa { position: fixed; right: 18px; bottom: 18px; z-index: 30; display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 999px; background: var(--brand); color: #fff; text-decoration: none; font-weight: 600; box-shadow: 0 10px 30px rgba(16, 32, 29, .25); }
+    .wa svg { width: 20px; height: 20px; }
+
+    @media (max-width: 900px) {
+      .head nav { display: none; }
+      .head .btn { margin-left: auto; }
+      .hero .wrap, .rep .wrap { grid-template-columns: 1fr; gap: 32px; }
+      .serv, .pasos, .contacto .wrap { grid-template-columns: 1fr; }
+      .serv article { padding-right: 0; }
+    }
+    @media (max-width: 560px) {
+      .hero { padding: 44px 0; }
+      .sec { padding: 52px 0; }
+      .dos, .res .datos { grid-template-columns: 1fr; }
+      .demo-bar nav { margin-left: 0; }
+      .res li { grid-template-columns: 1fr auto; }
+      .res li span:nth-child(2) { grid-column: 1 / -1; order: 3; }
+      .wa span { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    <div class="wrap">
+      <p><b>Demo</b> · Web de ejemplo de un proveedor de soporte ficticio</p>
+      <nav aria-label="Demo"><a href="index.html">Planes del sistema</a><a class="on" href="app.html">Ingresar al sistema</a></nav>
+    </div>
+  </div>
+
+  <header class="head">
+    <div class="wrap">
+      <a class="logo" href="#"><i aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 5h14M10 5v12" stroke="#67e8c9" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg></i><span>LifeSystem TI<small>Soporte técnico para empresas</small></span></a>
+      <nav aria-label="Menú"><a href="#servicios">Servicios</a><a href="#como">Cómo atendemos</a><a href="#reportar">Reportar un problema</a><a href="#contacto">Contacto</a></nav>
+      <a class="btn btn-sm" href="#reportar">Reportar un problema</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <h1>Soporte técnico para tu empresa, con plazos que se cumplen.</h1>
+          <p class="lead">Atendemos a empresas de Lima y Callao: la PC que no prende, la impresora de caja, el internet del almacén o la facturación que no llega a SUNAT. Cada problema entra con su urgencia y un técnico asignado.</p>
+          <div class="acts">
+            <a class="btn" href="#reportar">Reportar un problema</a>
+            <a class="btn btn-line" data-wa href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+          </div>
+        </div>
+        <aside class="plazos" aria-labelledby="pl-t">
+          <h2 id="pl-t">Nuestros plazos de atención</h2>
+          <p>La prioridad sale de a cuántas personas afecta, si se puede seguir trabajando, el área y el riesgo.</p>
+          <table>
+            <thead><tr><th>Prioridad</th><th>Respuesta</th><th>Solución</th></tr></thead>
+            <tbody id="tabla-plazos"></tbody>
+          </table>
+        </aside>
+      </div>
+    </section>
+
+    <section class="sec" id="servicios">
+      <div class="wrap">
+        <h2>Lo que hacemos por tu empresa</h2>
+        <div class="serv" id="servicios-lista"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="como">
+      <div class="wrap">
+        <h2>Cómo atendemos</h2>
+        <ol class="pasos">
+          <li><h3>Nos cuentas qué pasó</h3><p>Por esta web, por WhatsApp o desde el asistente de tu empresa. Con tu DNI ya sabemos tu área y tu equipo.</p></li>
+          <li><h3>Calculamos la urgencia</h3><p>Un puntaje de 0 a 100 que puedes ver: a quiénes afecta, si estás parado, tu área y si hay riesgo de seguridad.</p></li>
+          <li><h3>Un técnico lo toma con plazo</h3><p>Se asigna al técnico con la especialidad y la menor carga. Te avisamos por WhatsApp cuando se resuelve.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sec rep" id="reportar">
+      <div class="wrap">
+        <div>
+          <h2>Reportar un problema</h2>
+          <p class="sub">Para empleados de empresas que ya atendemos. El ticket entra directo a la cola de nuestros técnicos.</p>
+          <p class="pista" id="pista"></p>
+        </div>
+        <div>
+          <form class="form" id="f" novalidate>
+            <div class="dos">
+              <label>DNI<input name="dni" inputmode="numeric" maxlength="8" autocomplete="off" required></label>
+              <label>¿Qué tipo de problema?<select name="cat" id="cat"></select></label>
+            </div>
+            <p class="quien" id="quien" aria-live="polite"></p>
+            <label>¿Qué pasó?<input name="titulo" maxlength="90" required placeholder="Ej.: La impresora de caja no imprime"></label>
+            <label>Más detalle (opcional)<textarea name="desc" maxlength="500" placeholder="Desde cuándo, qué mensaje aparece, qué ya intentaste"></textarea></label>
+            <fieldset><legend>¿A quiénes afecta?</legend><div class="opc"><label><input type="radio" name="alcance" value="yo" checked> Solo a mí</label><label><input type="radio" name="alcance" value="area"> A mi área</label><label><input type="radio" name="alcance" value="empresa"> A toda la empresa</label></div></fieldset>
+            <fieldset><legend>¿Puedes seguir trabajando?</legend><div class="opc"><label><input type="radio" name="bloqueo" value="no"> Sí</label><label><input type="radio" name="bloqueo" value="parcial" checked> A medias</label><label><input type="radio" name="bloqueo" value="total"> No, estoy parado</label></div></fieldset>
+            <p class="err" id="err" role="alert"></p>
+            <button class="btn" type="submit">Enviar reporte</button>
+          </form>
+          <div class="res" id="res" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec contacto" id="contacto">
+      <div class="wrap" style="display:block">
+        <h2>Contacto</h2>
+      </div>
+      <dl class="wrap">
+        <div><dt>WhatsApp</dt><dd><a data-wa href="#" target="_blank" rel="noopener">+51 957 111 471</a></dd></div>
+        <div><dt>Cobertura</dt><dd>Lima Metropolitana y Callao</dd></div>
+        <div><dt>Horario de oficina</dt><dd>Lunes a viernes, 8:00 a 18:00</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap"><span>LifeSystem TI · empresa ficticia para demostración</span><span>Sistema de mesa de ayuda: <a href="index.html">LifeDesk</a></span></div>
+  </footer>
+
+  <a class="wa" data-wa href="#" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/></svg><span>WhatsApp</span></a>
+
+  <script>window.LD = { vistas: {} };</script>
+  <script src="js/icons.js?v=9"></script>
+  <script src="js/store.js?v=9"></script>
+  <script src="js/triaje.js?v=9"></script>
+  <script src="js/seed.js?v=9"></script>
+  <script src="js/ui.js?v=9"></script>
+  <script src="js/tickets.js?v=9"></script>
+  <script>
+  (function () {
+    var LD = window.LD, S = LD.store; S.init();
+    var db = S.db, esc = LD.ui.esc;
+    var wa = function (t) { return 'https://wa.me/51957111471?text=' + encodeURIComponent(t); };
+    document.querySelectorAll('[data-wa]').forEach(function (a) { a.href = wa('Hola, quisiera información sobre el soporte técnico para mi empresa.'); });
+
+    /* Plazos: los mismos que usa el sistema (Ajustes > Plazos) */
+    var dur = function (m) { return m < 60 ? m + ' min' : m < 1440 ? (m / 60) + ' h' : (m / 1440) + (m === 1440 ? ' día' : ' días'); };
+    var NOM = { P1: 'Crítica', P2: 'Alta', P3: 'Media', P4: 'Baja' };
+    var EJ = { P1: 'Toda un área parada o riesgo de seguridad', P2: 'Varias personas trabajan a medias', P3: 'Una persona con un problema que la retrasa', P4: 'Consultas y pedidos que pueden esperar' };
+    document.getElementById('tabla-plazos').innerHTML = ['P1', 'P2', 'P3', 'P4'].map(function (p) {
+      var s = db.ajustes.sla[p];
+      return '<tr><td><span class="pr pr-' + p + '">' + p + '</span>' + NOM[p] + '<small>' + EJ[p] + '</small></td><td>' + dur(s.resp) + '</td><td>' + dur(s.res) + '</td></tr>';
+    }).join('');
+
+    var SERV = [
+      ['cuenta', 'Mesa de ayuda', 'Contraseñas, correo, programas y accesos, resueltos por teléfono o acceso remoto.'],
+      ['equipo', 'Soporte en sitio', 'Un técnico va a tu oficina o almacén cuando hace falta tocar el equipo.'],
+      ['impresora', 'Mantenimiento preventivo', 'Limpieza, revisión de discos y actualizaciones por área, con fecha y registro.'],
+      ['red', 'Redes e internet', 'Wi-Fi, cableado, anexos y enlaces entre sede y almacén.'],
+      ['seguridad', 'Seguridad', 'Ante un correo sospechoso o un posible virus, instrucciones inmediatas y atención de mayor nivel.'],
+      ['servidor', 'Sistemas y servidores', 'Facturación electrónica, ERP y respaldos que no pueden caerse.']
+    ];
+    document.getElementById('servicios-lista').innerHTML = SERV.map(function (s) { return '<article>' + LD.illus(s[0], 48) + '<div><h3>' + s[1] + '</h3><p>' + s[2] + '</p></div></article>'; }).join('');
+
+    /* Formulario: busca a la persona por DNI y crea el ticket con el mismo motor del sistema */
+    var f = document.getElementById('f');
+    document.getElementById('cat').innerHTML = Object.keys(LD.CATEGORIAS).map(function (c) { return '<option value="' + c + '">' + esc(LD.CATEGORIAS[c].nombre) + '</option>'; }).join('');
+    var demo = db.personas.find(function (p) { return p.demo === 'empleado'; }) || db.personas.find(function (p) { return !p.tecnico; });
+    document.getElementById('pista').innerHTML = 'Demo: los empleados de <b style="font-family:inherit;color:inherit">' + esc(db.empresa.nombre) + '</b> son ficticios. Prueba con el DNI de ' + esc(demo.nombre.split(' ')[0]) + ', de ' + esc(S.area(demo.areaId).nombre) + ': <b>' + demo.dni + '</b>';
+    var buscar = function () { var v = f.dni.value.trim(); return v.length === 8 ? db.personas.find(function (p) { return p.dni === v && !p.tecnico; }) : null; };
+    f.dni.addEventListener('input', function () {
+      f.dni.value = f.dni.value.replace(/\D/g, '');
+      var p = buscar();
+      document.getElementById('quien').textContent = p ? p.nombre + ' · ' + S.area(p.areaId).nombre + ' · ' + db.empresa.nombre : '';
+    });
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var err = document.getElementById('err'), p = buscar();
+      if (!p) { err.textContent = f.dni.value.trim().length !== 8 ? 'El DNI tiene 8 dígitos.' : 'No encontramos ese DNI entre el personal de las empresas que atendemos.'; f.dni.focus(); return; }
+      var titulo = f.titulo.value.trim();
+      if (titulo.length < 6) { err.textContent = 'Cuéntanos en una frase qué pasó.'; f.titulo.focus(); return; }
+      err.textContent = '';
+      var t = LD.tickets.crear({ empleadoId: p.id, categoria: f.cat.value, titulo: titulo, descripcion: f.desc.value.trim(), alcance: f.alcance.value, bloqueo: f.bloqueo.value, canal: 'web' });
+      S.log('Reporte desde la web', t.id + ' · ' + t.prioridad);
+      S.save();
+      var tec = S.persona(t.tecnicoId);
+      var hora = function (ms) { var d = new Date(ms); return (d.toDateString() === new Date().toDateString() ? 'hoy ' : d.toLocaleDateString('es-PE', { weekday: 'short', day: 'numeric' }) + ' ') + d.toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit' }); };
+      var r = document.getElementById('res');
+      r.innerHTML = '<h3>Recibido, ' + esc(p.nombre.split(' ')[0]) + '. Tu ticket es ' + t.id + '.</h3>' +
+        '<div class="big"><b>' + t.puntaje + '</b><span>/100 · <span class="pr pr-' + t.prioridad + '">' + t.prioridad + '</span>' + NOM[t.prioridad] + '</span></div>' +
+        '<ul>' + t.factores.map(function (x) { return '<li><b>' + esc(x.etiqueta) + '</b><span>' + esc(x.motivo) + '</span><b>+' + x.pts + '</b></li>'; }).join('') + '</ul>' +
+        '<div class="datos"><div><span>Técnico</span>' + esc(tec ? tec.nombre : '—') + ' (N' + t.nivel + ')</div><div><span>Te responde antes de</span>' + hora(t.venceRespuesta) + '</div><div><span>Solución antes de</span>' + hora(t.venceResolucion) + '</div></div>' +
+        (t.seguridad ? '<p><b>Mientras tanto:</b> desconecta el cable de red o el Wi-Fi del equipo, no apagues la PC y no abras más archivos.</p>' : '') +
+        '<div class="acts"><a class="btn" href="app.html?demo=tecnico#/tickets?id=' + t.id + '">Ver cómo le llega al técnico</a><button class="btn btn-line" type="button" id="otro">Reportar otro</button></div>';
+      f.hidden = true; r.hidden = false;
+      document.getElementById('otro').onclick = function () { f.reset(); document.getElementById('quien').textContent = ''; r.hidden = true; f.hidden = false; f.dni.focus(); };
+      r.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  })();
+  </script>
+</body>
+</html>

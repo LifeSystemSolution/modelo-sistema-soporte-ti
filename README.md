@@ -2,8 +2,21 @@
 
 Demo de **LifeSystem Solutions**: mesa de ayuda de TI para empresas peruanas, con un asistente virtual que resuelve los problemas básicos y un **cálculo de urgencia de 0 a 100** que prioriza y asigna cada ticket.
 
-- `index.html` · presentación para el dueño o gerente (problema, cómo funciona, módulos, calculadora de ahorro, costo de IA real, contacto por WhatsApp).
-- `app.html` · el sistema funcionando.
+| Página | Qué es |
+|---|---|
+| `index.html` | Planes del sistema (Básico, Control, Completo y "Arma tu plan"), cálculo de urgencia en vivo, calculadoras de ahorro y de costo de IA, accesos por rol y plan. |
+| `web.html` | Web del proveedor de soporte ficticio **LifeSystem TI**. El formulario "Reportar un problema" busca al empleado por DNI y crea el ticket con el mismo cálculo de urgencia; aparece en la cola del técnico. |
+| `app.html` | El sistema por rol: empleado, técnico y jefa de TI. |
+
+## Planes
+
+| Plan | Módulos |
+|---|---|
+| Básico | Tickets con urgencia 0–100, asistente para empleados, inventario de equipos |
+| Control | + guías de solución, mantenimientos preventivos, tablero de la jefatura |
+| Completo | + reportes y ahorro, reporte desde la web |
+
+`app.html?plan=basico|control|completo` o `app.html?plan=custom&mods=reportes,kb`. Los módulos fuera del plan se ven con candado y explican qué hacen.
 
 ## Accesos directos
 

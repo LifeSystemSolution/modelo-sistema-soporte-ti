@@ -10,6 +10,9 @@
     jefe: { persona: () => LD.store.persona('T1'), etiqueta: 'Jefa de TI', nav: ['tablero', 'tickets', 'reportes', 'equipos', 'mantenimiento', 'kb', 'asistente', 'ajustes'], inicio: 'tablero' }
   };
   LD.ROLES = ROLES;
+  LD.plan = LD.planes.planActual();
+  LD.tieneModulo = m => LD.plan.mods.includes(m);
+  const habilitada = v => { const m = LD.planes.VISTA_MOD[v]; return !m || LD.tieneModulo(m); };
 
   function tema(t) {
     if (t) localStorage.setItem('lifedesk-tema', t);
@@ -31,7 +34,7 @@
     document.body.dataset.rol = rol;
   }
 
-  function puede(vista) { return LD.sesion && ROLES[LD.sesion.rol].nav.includes(vista); }
+  function puede(vista) { return LD.sesion && ROLES[LD.sesion.rol].nav.includes(vista) && habilitada(vista); }
   LD.puede = puede;
 
   function pintarNav() {
@@ -39,26 +42,28 @@
     const items = r.nav.map(v => {
       const def = LD.vistas[v];
       if (!def) return '';
-      const badge = def.badge ? def.badge() : 0;
-      return '<a href="#/' + v + '" data-v="' + v + '">' + icon(def.icono) + '<span>' + esc(def.menu || def.titulo) + '</span>' + (badge ? '<em class="num">' + badge + '</em>' : '') + '</a>';
+      const bloq = !habilitada(v);
+      const badge = !bloq && def.badge ? def.badge() : 0;
+      return '<a href="#/' + v + '" data-v="' + v + '"' + (bloq ? ' class="bloq" title="Disponible en el plan ' + esc(LD.planes.planDe(LD.planes.VISTA_MOD[v]).nombre) + '"' : '') + '>' + icon(def.icono) + '<span>' + esc(def.menu || def.titulo) + '</span>' + (bloq ? icon('lock') : badge ? '<em class="num">' + badge + '</em>' : '') + '</a>';
     }).join('');
     document.getElementById('nav').innerHTML = items;
     // barra inferior en celular: hasta 4 + "Más"
     const tb = document.getElementById('tabbar');
-    const prim = r.nav.slice(0, 4);
+    const prim = r.nav.filter(habilitada).slice(0, 4);
     tb.innerHTML = prim.map(v => { const d = LD.vistas[v]; return '<a href="#/' + v + '" data-v="' + v + '">' + icon(d.icono) + '<span>' + esc(d.corto || d.menu || d.titulo) + '</span></a>'; }).join('') +
       '<button type="button" id="tab-mas">' + icon('menu') + '<span>Más</span></button>';
     document.getElementById('tab-mas').onclick = abrirMas;
     const u = LD.sesion;
     document.getElementById('side-user').innerHTML = LD.ui.avatar(u.nombre) + '<div><b>' + esc(LD.ui.nombreCorto(u.nombre)) + '</b><span>' + esc(u.cargo) + '</span></div>';
     document.getElementById('btn-sim').hidden = u.rol === 'empleado';
+    document.getElementById('plan-pill').innerHTML = icon('box') + '<span>Plan ' + esc(LD.plan.nombre) + '</span>';
   }
 
   function abrirMas() {
     const r = ROLES[LD.sesion.rol];
     const p = LD.ui.panel('<div class="panel-h"><h2>Menú</h2><button class="btn btn-ghost btn-icon" data-close aria-label="Cerrar">' + icon('x') + '</button></div><div class="panel-c mas-menu">' +
-      r.nav.map(v => { const d = LD.vistas[v]; return '<a href="#/' + v + '" data-close>' + icon(d.icono) + esc(d.menu || d.titulo) + '</a>'; }).join('') +
-      '<hr><a href="#" data-cambiar data-close>' + icon('swap') + 'Cambiar de rol</a><a href="index.html">' + icon('arrowL') + 'Volver a la presentación</a></div>');
+      r.nav.map(v => { const d = LD.vistas[v]; return '<a href="#/' + v + '" data-close>' + icon(d.icono) + esc(d.menu || d.titulo) + (habilitada(v) ? '' : icon('lock')) + '</a>'; }).join('') +
+      '<hr><a href="#" data-cambiar data-close>' + icon('swap') + 'Cambiar de rol</a><a href="web.html">' + icon('globe') + 'Ver la web del proveedor</a><a href="index.html#planes">' + icon('box') + 'Ver los planes</a></div>');
     p.querySelector('[data-cambiar]').onclick = e => { e.preventDefault(); salir(); };
   }
 
@@ -69,11 +74,23 @@
   }
   LD.ir = (v, params) => { location.hash = '#/' + v + (params ? '?' + new URLSearchParams(params) : ''); };
 
+  /* Pantalla de un módulo que no está en el plan: qué hace y cómo probarlo */
+  function renderBloqueada(el, v) {
+    const m = LD.planes.VISTA_MOD[v], mod = LD.planes.MODULOS[m], plan = LD.planes.planDe(m);
+    const claveP = Object.keys(LD.planes.PLANES).find(k => LD.planes.PLANES[k] === plan);
+    const msg = encodeURIComponent('Hola, quiero cotizar LifeDesk con el módulo "' + mod.nombre + '".');
+    el.innerHTML = '<div class="bloqueo">' + icon('lock') + '<h2>' + esc(mod.nombre) + ' no está en tu plan</h2><p>' + esc(mod.desc) + '</p><p class="muted">Viene desde el plan <b>' + esc(plan.nombre) + '</b>. Puedes probarlo ahora sin perder nada.</p>' +
+      '<div class="fila"><a class="btn btn-primary" href="app.html?plan=' + claveP + '&demo=' + LD.sesion.rol + '#/' + v + '">Probar con plan ' + esc(plan.nombre) + '</a>' +
+      '<a class="btn btn-line" target="_blank" rel="noopener" href="https://wa.me/' + LD.planes.WHATSAPP + '?text=' + msg + '">Cotizar por WhatsApp</a></div></div>';
+  }
+
   function render() {
     if (!LD.sesion) return;
     LD.ui.cerrarPanel();
     let { vista, params } = ruta();
-    if (!puede(vista)) { vista = ROLES[LD.sesion.rol].inicio; history.replaceState(null, '', '#/' + vista); }
+    const r = ROLES[LD.sesion.rol];
+    const bloqueada = r.nav.includes(vista) && !habilitada(vista);
+    if (!puede(vista) && !bloqueada) { vista = habilitada(r.inicio) ? r.inicio : r.nav.find(habilitada); history.replaceState(null, '', '#/' + vista); }
     const def = LD.vistas[vista];
     document.getElementById('titulo').textContent = def.titulo;
     document.title = def.titulo + ' · LifeDesk';
@@ -83,7 +100,7 @@
     const el = viejo.cloneNode(false);
     viejo.replaceWith(el);
     el.className = 'vista v-' + vista;
-    def.render(el, params);
+    if (bloqueada) renderBloqueada(el, vista); else def.render(el, params);
     document.getElementById('main').scrollTop = 0;
     window.scrollTo(0, 0);
   }
@@ -112,7 +129,7 @@
       '</div><p class="sel-nota">' + icon('alert') + 'Todo es simulado: no se envían mensajes ni se consulta RENIEC de verdad.</p></div>';
     s.querySelectorAll('[data-rol]').forEach(b => b.onclick = () => {
       sessionStorage.setItem('lifedesk-rol', b.dataset.rol);
-      history.replaceState(null, '', location.pathname + '?demo=' + b.dataset.rol);
+      history.replaceState(null, '', location.pathname + '?plan=' + LD.plan.clave + (LD.plan.clave === 'custom' ? '&mods=' + LD.plan.mods.join(',') : '') + '&demo=' + b.dataset.rol);
       entrar(b.dataset.rol);
     });
   }
